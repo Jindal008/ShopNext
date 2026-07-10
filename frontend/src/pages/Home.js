@@ -8,8 +8,7 @@ const Home = () => {
   useEffect(() => {
     const fetchProducts = async () => {
       try {
-        const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:5000';
-        const res = await fetch(`${apiUrl}/api/products`);
+        const res = await fetch('/api/products');
         if (!res.ok) {
           throw new Error('Failed to fetch products');
         }
