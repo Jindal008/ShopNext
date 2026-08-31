@@ -1,5 +1,6 @@
 const Product = require("../model/Product.js");
 const cloudinary = require("../config/cloudinary.js");
+const fs = require('fs');
 
 const getAllProducts = async (req, res) => {
     try {
@@ -12,12 +13,12 @@ const getAllProducts = async (req, res) => {
 
 const getProductById = async (req, res) => {
     try {
-        const product = await Product.findById(req.params.id);  
-        if(product) {
+        const product = await Product.findById(req.params.id);
+        if (product) {
             res.status(200).json(product);
         } else {
             res.status(404).json({ message: "Product not found" });
-        } 
+        }
     } catch (error) {
         res.status(500).json({ message: error.message });
     }
@@ -30,6 +31,7 @@ const createProduct = async (req, res) => {
         if (req.file) {
             const result = await cloudinary.uploader.upload(req.file.path);
             image = result.secure_url;
+            fs.unlinkSync(req.file.path);
         }
         const product = new Product({
             name,
@@ -43,10 +45,10 @@ const createProduct = async (req, res) => {
         res.status(201).json(savedProduct);
     } catch (error) {
         res.status(500).json({ message: error.message });
-    }   
+    }
 };
 
-const updateProduct = async (req, res) => { 
+const updateProduct = async (req, res) => {
     try {
         const { name, description, price, category, stock } = req.body;
         const product = await Product.findById(req.params.id);
